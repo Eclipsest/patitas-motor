@@ -81,11 +81,115 @@ function probarAgregarAlInicioConVariosNodos() {
   verificarEstado(lista, ['X', 'A', 'B', 'C'], 'inicio con varios');
 }
 
+function probarBuscar() {
+  const lista = new ListaEnlazada();
+  const primeraVacuna = { motivo: 'Vacunación', fecha: '02/02' };
+  lista.agregarAlFinal(primeraVacuna);
+  lista.agregarAlFinal({ motivo: 'Control de peso', fecha: '15/03' });
+  lista.agregarAlFinal({ motivo: 'Vacunación', fecha: '20/05' });
+
+  assert.strictEqual(
+    lista.buscar((atencion) => atencion.motivo === 'Vacunación'),
+    primeraVacuna,
+    'buscar devuelve el primer dato coincidente',
+  );
+  assert.equal(lista.buscar((atencion) => atencion.motivo === 'Limpieza dental'), null);
+  verificarEstado(lista, lista.aArreglo(), 'buscar no modifica la lista');
+}
+
+function probarInsertarDespuesDeNodoIntermedio() {
+  const lista = new ListaEnlazada();
+  lista.agregarAlFinal('A');
+  lista.agregarAlFinal('C');
+  verificarEstado(lista, ['A', 'C'], 'insertar después del intermedio: inicial');
+
+  assert.equal(lista.insertarDespuesDe((dato) => dato === 'A', 'B'), true);
+  verificarEstado(lista, ['A', 'B', 'C'], 'insertar después del intermedio');
+}
+
+function probarEliminarEnListaVacia() {
+  const lista = new ListaEnlazada();
+  assert.equal(lista.eliminar((dato) => dato === 'A'), null);
+  verificarEstado(lista, [], 'eliminar en vacía');
+}
+
+function probarEliminarUnicoNodo() {
+  const lista = new ListaEnlazada();
+  lista.agregarAlFinal('A');
+  verificarEstado(lista, ['A'], 'eliminar único: inicial');
+
+  assert.equal(lista.eliminar((dato) => dato === 'A'), 'A');
+  verificarEstado(lista, [], 'eliminar único');
+}
+
+function probarEliminarCabeza() {
+  const lista = new ListaEnlazada();
+  lista.agregarAlFinal('A');
+  lista.agregarAlFinal('B');
+  lista.agregarAlFinal('C');
+  verificarEstado(lista, ['A', 'B', 'C'], 'eliminar cabeza: inicial');
+
+  assert.equal(lista.eliminar((dato) => dato === 'A'), 'A');
+  verificarEstado(lista, ['B', 'C'], 'eliminar cabeza');
+}
+
+function probarEliminarCola() {
+  const lista = new ListaEnlazada();
+  lista.agregarAlFinal('A');
+  lista.agregarAlFinal('B');
+  lista.agregarAlFinal('C');
+  verificarEstado(lista, ['A', 'B', 'C'], 'eliminar cola: inicial');
+
+  assert.equal(lista.eliminar((dato) => dato === 'C'), 'C');
+  verificarEstado(lista, ['A', 'B'], 'eliminar cola');
+  assert.equal(lista.cola.siguiente, null, 'la nueva cola termina en null');
+}
+
+function probarEliminarNodoIntermedio() {
+  const lista = new ListaEnlazada();
+  lista.agregarAlFinal('A');
+  lista.agregarAlFinal('B');
+  lista.agregarAlFinal('C');
+  verificarEstado(lista, ['A', 'B', 'C'], 'eliminar intermedio: inicial');
+
+  assert.equal(lista.eliminar((dato) => dato === 'B'), 'B');
+  verificarEstado(lista, ['A', 'C'], 'eliminar intermedio');
+}
+
+function probarEliminarDatoInexistente() {
+  const lista = new ListaEnlazada();
+  lista.agregarAlFinal('A');
+  lista.agregarAlFinal('B');
+  verificarEstado(lista, ['A', 'B'], 'eliminar inexistente: inicial');
+
+  assert.equal(lista.eliminar((dato) => dato === 'X'), null);
+  verificarEstado(lista, ['A', 'B'], 'eliminar inexistente');
+}
+
+function probarInsertarDespuesDeCola() {
+  const lista = new ListaEnlazada();
+  lista.agregarAlFinal('A');
+  lista.agregarAlFinal('B');
+  verificarEstado(lista, ['A', 'B'], 'insertar después de cola: inicial');
+
+  assert.equal(lista.insertarDespuesDe((dato) => dato === 'B', 'C'), true);
+  verificarEstado(lista, ['A', 'B', 'C'], 'insertar después de cola');
+}
+
 probarAgregarAlFinalEnVacia();
 probarAgregarAlFinalConUnNodo();
 probarAgregarAlFinalConVariosNodos();
 probarAgregarAlInicioEnVacia();
 probarAgregarAlInicioConUnNodo();
 probarAgregarAlInicioConVariosNodos();
+probarBuscar();
+probarInsertarDespuesDeNodoIntermedio();
+probarEliminarEnListaVacia();
+probarEliminarUnicoNodo();
+probarEliminarCabeza();
+probarEliminarCola();
+probarEliminarNodoIntermedio();
+probarEliminarDatoInexistente();
+probarInsertarDespuesDeCola();
 
-console.log('Pruebas de ListaEnlazada superadas: seis casos verificados.');
+console.log('Pruebas de ListaEnlazada superadas: inserciones, búsqueda y eliminaciones verificadas.');

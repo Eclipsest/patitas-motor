@@ -103,3 +103,51 @@ Sea `n` la cantidad de nodos de la lista.
 | `aArreglo()` | O(n) | O(n) | Recorre la lista y almacena sus datos en el arreglo de salida. |
 | `estaVacia()` | O(1) | O(1) | Consulta el tamaño, sin recorrer la lista. |
 | `obtenerTamanio()` | O(1) | O(1) | Devuelve el contador mantenido por la lista. |
+| `buscar(condicion)` | O(n) | O(1) | Recorre hasta la primera coincidencia o el final. |
+| `insertarDespuesDe(condicion, dato)` | O(n) | O(1) | Busca el nodo; una vez encontrado, enlaza el nuevo nodo en O(1). |
+| `eliminar(condicion)` | O(n) | O(1) | Busca el nodo y su anterior; eliminar la cola requiere hallar el penúltimo nodo porque no hay enlaces hacia atrás. |
+
+## Cambios de referencias al eliminar
+
+En cada caso se localiza el nodo que cumple la condición usando `actual`; para
+quitar un nodo que no es la cabeza también se conserva su nodo previo en
+`anterior`.
+
+### Eliminar la cabeza
+
+```text
+Antes:   cabeza -> [A] -> [B] -> [C] -> null <- cola
+Después: cabeza --------> [B] -> [C] -> null <- cola
+		 cabeza = A.siguiente
+```
+
+La cola no cambia. Si `[A]` era el único nodo, después de quitarlo tanto
+`cabeza` como `cola` quedan en `null`.
+
+### Eliminar un nodo intermedio
+
+```text
+Antes:   cabeza -> [A] -> [B] -> [C] -> null <- cola
+						  ^      ^
+					  anterior actual
+Después: cabeza -> [A] --------> [C] -> null <- cola
+		 anterior.siguiente = actual.siguiente
+```
+
+Se enlaza el nodo anterior directamente con el siguiente del eliminado; cabeza
+y cola no cambian.
+
+### Eliminar la cola
+
+```text
+Antes:   cabeza -> [A] -> [B] -> [C] -> null <- cola
+				   ...   ^      ^
+					  anterior actual
+Después: cabeza -> [A] -> [B] -> null <- cola
+		 anterior.siguiente = null
+		 cola = anterior
+```
+
+La lista solo enlaza hacia adelante. Aunque se conozca la cola, no se puede
+retroceder desde ella a `[B]`; hay que recorrer desde `cabeza` para encontrar
+el nodo anterior. Por eso eliminar la cola requiere O(n) tiempo.
