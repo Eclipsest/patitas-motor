@@ -14,9 +14,11 @@ Desde la raíz del repositorio:
 
 ```bash
 node pruebas/nodos.js
+node pruebas/lista.js
 ```
 
 El programa recorre las tres atenciones en orden cronológico, calcula un costo
 total de **$275.000** y muestra qué ocurre cuando se pierde el enlace desde el
-primer nodo. La implementación de `Nodo` está en `src/Nodo.js`; el diagrama y
-la explicación están en `bitacora.md`.
+primer nodo. La lista enlazada y sus seis casos de inserción se prueban con el
+segundo comando. Las implementaciones están en `src/`; los diagramas y el
+análisis de complejidad están en `bitacora.md`.
