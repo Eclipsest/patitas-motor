@@ -221,3 +221,41 @@ rápido en esta prueba, en parte porque no crea un nodo envolvente para cada
 objeto. En cambio, cada `shift` debe desplazar los elementos restantes; por eso
 100.000 desencolados con arreglo tienen costo total O(n²), mientras que mover
 la referencia `frente` hace que todos los desencolados enlazados sumen O(n).
+
+## Simulación manual de recepción con prioridad
+
+Se atiende durante 20 minutos por turno. En cada hora de liberación se
+consideran únicamente las mascotas que ya llegaron; de las que esperan, se
+elige primero la urgencia más antigua. Si no hay urgencias esperando, se llama
+a la consulta general más antigua.
+
+| Orden atendido | Mascota | Tipo | Llegada | Inicio de atención | Espera |
+| ---: | --- | --- | --- | --- | ---: |
+| 1 | Toby | General | 08:00 | 08:00 | 0 min |
+| 2 | Luna | Urgencia | 08:10 | 08:20 | 10 min |
+| 3 | Kira | Urgencia | 08:25 | 08:40 | 15 min |
+| 4 | Rocky | Urgencia | 09:00 | 09:00 | 0 min |
+| 5 | Max | General | 08:05 | 09:20 | 75 min |
+| 6 | Simón | General | 08:20 | 09:40 | 80 min |
+| 7 | Nala | General | 08:40 | 10:00 | 80 min |
+
+Traza de los momentos en que el consultorio queda libre:
+
+```text
+08:00 Toby  -> 08:20 Luna  -> 08:40 Kira -> 09:00 Rocky
+		   -> 09:20 Max   -> 09:40 Simón -> 10:00 Nala -> 10:20 libre
+```
+
+A las 08:20 Simón acaba de llegar, pero Luna ya esperaba como urgencia y tiene
+prioridad. A las 09:00 Rocky llega justo cuando termina Kira; como no se ha
+llamado aún a una consulta general, Rocky entra antes que Max. Nadie es llamado
+antes de su hora de llegada.
+
+Promedios manuales:
+
+- Urgencias: `(10 + 15 + 0) / 3 = 8,33 minutos`.
+- Generales: `(0 + 75 + 80 + 80) / 4 = 58,75 minutos`.
+
+La ejecución de `node src/simulacion.js` coincidió con el orden, la hora de
+inicio y la espera calculados manualmente; también produjo ambos promedios. No
+se detectó discrepancia que requiriera corrección.
