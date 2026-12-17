@@ -17,10 +17,13 @@ Desde la raíz del repositorio:
 node src/reporte.js
 node pruebas/nodos.js
 node pruebas/lista.js
+node pruebas/cola.js
 ```
 
 `src/reporte.js` muestra los historiales, sus cantidades, costos y la última
 vacunación registrada. Las pruebas ejercitan los nodos y la lista enlazada.
+`pruebas/cola.js` valida la atención FIFO y compara el rendimiento con
+`push`/`shift` para 100.000 turnos.
 
 ## Estructuras
 
@@ -28,5 +31,6 @@ vacunación registrada. Las pruebas ejercitan los nodos y la lista enlazada.
 - `ListaEnlazada`: nodos con referencias a cabeza y cola, inserción, búsqueda,
   eliminación y recorrido.
 - `RegistroClinico`: un `Map` indexa una lista enlazada por mascota.
+- `Cola`: una cola FIFO enlazada para gestionar los turnos de recepción.
 
 Los diagramas y análisis de complejidad están en `bitacora.md`.

@@ -169,3 +169,55 @@ Si eliminar significa encontrar primero un dato con una condición, tanto la
 búsqueda como la eliminación mediante `eliminar(condicion)` toman O(n) en la
 lista enlazada. El costo O(1) de la tabla aplica cuando ya se conoce que se
 eliminará la cabeza.
+
+## Cola de recepción FIFO
+
+Cada nodo reutiliza `Nodo`; `frente` indica quién será atendido y `final` el
+último turno registrado.
+
+Después de encolar a Lola, Toby y Mía:
+
+```text
+frente                                      final
+	|                                           |
+	v                                           v
+[Lola] -> [Toby] -> [Mía] -> null
+```
+
+Después de desencolar una vez, Lola ya fue atendida y el frente avanza a Toby:
+
+```text
+					frente                     final
+						|                          |
+						v                          v
+[Toby] -> [Mía] -> null
+```
+
+El orden FIFO conserva a Toby delante de Mía. Si se desencola el último nodo,
+ambas referencias (`frente` y `final`) vuelven a `null`.
+
+## Complejidad: Cola y arreglo
+
+| Operación | Cola enlazada | Arreglo (`push`/`shift`) | Motivo |
+| --- | --- | --- | --- |
+| Encolar | O(1) | O(1) amortizado con `push` | La cola enlaza desde `final`; el arreglo puede redimensionarse ocasionalmente. |
+| Desencolar | O(1) | O(n) con `shift` | La cola avanza `frente`; `shift` mueve los elementos que quedan. |
+| Ver el frente | O(1) | O(1) con índice `0` | Ambas estructuras consultan directamente la primera posición. |
+| Comprobar si está vacía | O(1) | O(1) con `length` | Se consulta una referencia o propiedad de tamaño. |
+| Consultar tamaño | O(1) | O(1) con `length` | La cola mantiene un contador y el arreglo expone `length`. |
+
+### Medición local para 100.000 turnos
+
+El script `node pruebas/cola.js` mide por separado encolar y desencolar los
+mismos 100.000 objetos. En esta ejecución se obtuvo:
+
+| Implementación | Encolar 100.000 | Desencolar 100.000 |
+| --- | ---: | ---: |
+| Cola enlazada con nodos | 14.428 ms | 2.664 ms |
+| Arreglo con `push`/`shift` | 7.633 ms | 529.543 ms |
+
+Los tiempos dependen del equipo y del motor de JavaScript. `push` fue más
+rápido en esta prueba, en parte porque no crea un nodo envolvente para cada
+objeto. En cambio, cada `shift` debe desplazar los elementos restantes; por eso
+100.000 desencolados con arreglo tienen costo total O(n²), mientras que mover
+la referencia `frente` hace que todos los desencolados enlazados sumen O(n).
