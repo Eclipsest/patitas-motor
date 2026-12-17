@@ -151,3 +151,21 @@ Después: cabeza -> [A] -> [B] -> null <- cola
 La lista solo enlaza hacia adelante. Aunque se conozca la cola, no se puede
 retroceder desde ella a `[B]`; hay que recorrer desde `cabeza` para encontrar
 el nodo anterior. Por eso eliminar la cola requiere O(n) tiempo.
+
+## Comparación: lista enlazada y arreglo
+
+Sea `n` la cantidad de atenciones. Para el arreglo se asume un arreglo dinámico
+como el de JavaScript; buscar es lineal si no está ordenado.
+
+| Operación | Lista enlazada | Arreglo | Explicación |
+| --- | --- | --- | --- |
+| Agregar al final | O(1) | O(1) amortizado | La lista enlaza desde `cola`; el arreglo puede necesitar redimensionarse (O(n) en ese caso). |
+| Agregar al inicio | O(1) | O(n) | La lista actualiza `cabeza`; el arreglo desplaza los elementos existentes. |
+| Acceder a la atención número k | O(n) | O(1) | La lista avanza nodo por nodo; el arreglo accede por índice. |
+| Buscar una atención | O(n) | O(n) | Sin un índice adicional, ambas estructuras pueden revisar todos los datos. |
+| Eliminar la primera (ya localizada) | O(1) | O(n) | La lista mueve `cabeza`; el arreglo debe desplazar los elementos restantes. |
+
+Si eliminar significa encontrar primero un dato con una condición, tanto la
+búsqueda como la eliminación mediante `eliminar(condicion)` toman O(n) en la
+lista enlazada. El costo O(1) de la tabla aplica cuando ya se conoce que se
+eliminará la cabeza.

@@ -1,7 +1,8 @@
-# patitas-motor
+# Patitas Motor v0.1
 
-Ejemplo de una lista enlazada simple en JavaScript para representar el historial
-de atenciones veterinarias de Lola.
+Motor clínico en JavaScript para registrar y consultar historiales veterinarios
+de varias mascotas, usando listas enlazadas para guardar las atenciones en
+orden cronológico.
 
 ## Requisitos
 
@@ -13,12 +14,19 @@ de atenciones veterinarias de Lola.
 Desde la raíz del repositorio:
 
 ```bash
+node src/reporte.js
 node pruebas/nodos.js
 node pruebas/lista.js
 ```
 
-El programa recorre las tres atenciones en orden cronológico, calcula un costo
-total de **$275.000** y muestra qué ocurre cuando se pierde el enlace desde el
-primer nodo. La lista enlazada y sus seis casos de inserción se prueban con el
-segundo comando. Las implementaciones están en `src/`; los diagramas y el
-análisis de complejidad están en `bitacora.md`.
+`src/reporte.js` muestra los historiales, sus cantidades, costos y la última
+vacunación registrada. Las pruebas ejercitan los nodos y la lista enlazada.
+
+## Estructuras
+
+- `Nodo`: dato de una atención y referencia al nodo siguiente.
+- `ListaEnlazada`: nodos con referencias a cabeza y cola, inserción, búsqueda,
+  eliminación y recorrido.
+- `RegistroClinico`: un `Map` indexa una lista enlazada por mascota.
+
+Los diagramas y análisis de complejidad están en `bitacora.md`.
