@@ -16,6 +16,7 @@ Desde la raíz del repositorio:
 ```bash
 node src/reporte.js
 node src/simulacion.js
+node pruebas/editor.js
 node pruebas/nodos.js
 node pruebas/lista.js
 node pruebas/cola.js
@@ -35,5 +36,7 @@ vacunación registrada. Las pruebas ejercitan los nodos y la lista enlazada.
 - `RegistroClinico`: un `Map` indexa una lista enlazada por mascota.
 - `Cola`: una cola FIFO enlazada para gestionar los turnos de recepción.
 - `Recepcion`: prioriza urgencias sobre consultas generales usando dos colas.
+- `Pila`: estructura LIFO enlazada con operaciones O(1).
+- `Editor`: registra acciones reversibles sobre `RegistroClinico` con pilas de deshacer y rehacer.
 
 Los diagramas y análisis de complejidad están en `bitacora.md`.

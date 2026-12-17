@@ -259,3 +259,41 @@ Promedios manuales:
 La ejecución de `node src/simulacion.js` coincidió con el orden, la hora de
 inicio y la espera calculados manualmente; también produjo ambos promedios. No
 se detectó discrepancia que requiriera corrección.
+
+## Deshacer y rehacer con pilas
+
+`Pila` reutilizará `Nodo` y mantendrá una referencia al tope. Apilar y
+desapilar solo conectan o avanzan esa referencia, por lo que todas sus
+operaciones son O(1); una pila con arreglo tendría operaciones amortizadas y
+podría redimensionarse.
+
+En la tabla, cada pila se escribe de fondo a tope. `+A` significa agregar A y
+`-A` significa eliminar A. El historial se escribe de primero a último.
+
+| Paso | Acción | Historial después del paso | Pila deshacer | Pila rehacer |
+| ---: | --- | --- | --- | --- |
+| 1 | Agregar A | A | [+A] | [] |
+| 2 | Agregar B | A, B | [+A, +B] | [] |
+| 3 | Eliminar A | B | [+A, +B, -A] | [] |
+| 4 | Deshacer | A, B | [+A, +B] | [-A] |
+| 5 | Deshacer | A | [+A] | [-A, +B] |
+| 6 | Rehacer | A, B | [+A, +B] | [-A] |
+| 7 | Agregar C | A, B, C | [+A, +B, +C] | [] |
+| 8 | Rehacer | A, B, C | [+A, +B, +C] | [] |
+
+En el paso 7, agregar una acción nueva vacía la pila de rehacer. Por eso el
+rehacer del paso 8 no cambia el historial. Deshacer o rehacer con su pila vacía
+se considera una operación sin efecto.
+
+### Complejidad
+
+| Operación | Tiempo | Motivo |
+| --- | --- | --- |
+| `Pila.apilar(dato)` | O(1) | Crea un nodo y lo conecta antes del tope. |
+| `Pila.desapilar()` | O(1) | Avanza el tope al siguiente nodo. |
+| `Pila.verTope()` | O(1) | Consulta el nodo señalado por el tope. |
+| `Pila.estaVacia()` | O(1) | Comprueba si el tope es `null`. |
+| `Pila.tamanio()` | O(1) | Devuelve el contador mantenido por la pila. |
+| `Editor.agregar()` | O(1) promedio | Registra al final y apila la acción; reemplaza la pila de rehacer en O(1). |
+| `Editor.eliminar()` | O(n) | Busca la atención por condición en el historial y conserva su posición. |
+| `Editor.deshacer()` / `Editor.rehacer()` | O(n) | Mover una acción entre pilas es O(1); restaurar o retirar un dato requiere buscar/enlazar dentro de la lista enlazada. |
