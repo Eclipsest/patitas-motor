@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
-const Recepcion = require('./Recepcion');
-const RegistroClinico = require('./RegistroClinico');
-const Editor = require('./Editor');
+const Recepcion = require('./dominio/Recepcion');
+const RegistroClinico = require('./dominio/RegistroClinico');
+const Editor = require('./dominio/Editor');
 
 const DURACION_ATENCION = 20;
 
@@ -175,4 +175,4 @@ if (require.main === module) {
   ejecutarSimulacion();
 }
 
-module.exports = simularAtenciones;
+module.exports = { simularAtenciones, llegadas, formatearHora };

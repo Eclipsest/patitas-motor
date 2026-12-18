@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const ListaEnlazada = require('../src/ListaEnlazada');
+const ListaEnlazada = require('../src/estructuras/ListaEnlazada');
 
 function verificarEstado(lista, datosEsperados, caso) {
   assert.deepEqual(lista.aArreglo(), datosEsperados, `${caso}: orden`);

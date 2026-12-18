@@ -1,4 +1,4 @@
-const Nodo = require('../src/Nodo');
+const Nodo = require('../src/estructuras/Nodo');
 
 console.log('Historial de Lola (gata, 4 años):');
 

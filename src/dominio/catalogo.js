@@ -115,8 +115,8 @@ function buscarServicio(categoria, nombre) {
   return null;
 }
 
-function buscarRutaServicio(categoria, nombre, rutaCategoria) {
-  const rutaActual = [...rutaCategoria, categoria.nombre];
+function buscarRutaServicio(categoria, nombre, rutaActual) {
+  rutaActual.push(categoria.nombre);
 
   for (const servicio of categoria.servicios) {
     if (servicio.nombre === nombre) {
@@ -131,6 +131,7 @@ function buscarRutaServicio(categoria, nombre, rutaCategoria) {
     }
   }
 
+  rutaActual.pop();
   return null;
 }
 

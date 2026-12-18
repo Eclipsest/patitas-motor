@@ -9,7 +9,7 @@ const {
   rutaDeServicio,
   precioPaquete,
   serviciosEnRango,
-} = require('../src/catalogo');
+} = require('../src/dominio/catalogo');
 
 assert.equal(contarServicios(catalogoOriginal), 9);
 assert.equal(profundidad(catalogoOriginal), 3);

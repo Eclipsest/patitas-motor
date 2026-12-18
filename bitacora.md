@@ -390,6 +390,27 @@ El rango inclusivo de $80.000 a $150.000 contiene cinco servicios en el
 catálogo original. En el catálogo extendido del reto anterior son seis, porque
 “Evaluación ocular” cuesta $120.000 y también cumple el rango; se incluyen
 ambos resultados en las pruebas para conservar todos los servicios.
+
+## Cierre: Patitas Motor v1.0
+
+| MiniReto | Qué se construyó | Estructura elegida y motivo |
+| ---: | --- | --- |
+| 1. La consulta cero | Nodo con dato y enlace | `Nodo`; una referencia simple representa cada atención y conecta al siguiente registro. |
+| 2. El historial clínico como lista | Inserciones al inicio/final y recorrido | Lista enlazada con cabeza y cola; inserta en O(1) sin desplazar historiales anteriores. |
+| 3. Corregir el historial | Búsqueda, inserción intermedia y eliminación segura | Lista enlazada; modifica enlaces sin perder la continuidad del historial. |
+| 4. Patitas v0.1 | Historial por mascota y reporte | `Map` indexa listas enlazadas; acceso promedio O(1) a cada historial y conserva el orden clínico. |
+| 5. La sala de espera | Encolar y desencolar en FIFO | Cola enlazada; atender al primero sin el costo O(n) de `Array.shift()`. |
+| 6. Urgencias primero | Dos filas y simulación por tiempo | Dos colas FIFO; prioridad entre tipos y orden de llegada dentro de cada tipo. |
+| 7. Deshacer y rehacer | Acciones reversibles | Dos pilas LIFO; la acción más reciente es la primera que se revierte o reaplica. |
+| 8. Patitas v0.2 | Recepción integrada con historiales y editor | Composición de colas, `RegistroClinico` y `Editor`; registra al terminar turnos y corrige errores. |
+| 9. El catálogo anidado | Conteo, listado y profundidad recursivos | Árbol de objetos con subcategorías; la recursión maneja profundidad variable. |
+| 10. Rutas y paquetes | Búsquedas, rutas, descuentos y filtros recursivos | Funciones recursivas con retorno temprano y acumuladores; el descuento se aplica una sola vez. |
+| 11. El historial recursivo | Operaciones de lista recursivas y análisis de pila | Recursión sobre `siguiente`; se conserva como aprendizaje y se prefieren iteraciones para listas grandes. |
+| 12. Patitas v1.0 | Demo integrada, organización, pruebas y documentación | Módulos CommonJS por capas; `demo.js` presenta el motor y `pruebas/todo.js` valida casos normales y borde. |
+
+El historial Git conserva un commit por cada minireto de implementación. La
+versión v1.0 cierra la integración; las pruebas se pueden ejecutar desde un
+clon limpio con `node demo.js` y `node pruebas/todo.js`.
 Validación ejecutada: `node pruebas/catalogo.js`.
 
 ## Recursión sobre listas enlazadas
