@@ -1,5 +1,7 @@
 const assert = require('node:assert/strict');
 const Recepcion = require('./Recepcion');
+const RegistroClinico = require('./RegistroClinico');
+const Editor = require('./Editor');
 
 const DURACION_ATENCION = 20;
 
@@ -23,7 +25,7 @@ const trazaManual = [
   { mascota: 'Nala', horaAtencion: 10 * 60, minutosEspera: 80 },
 ];
 
-function simularAtenciones(turnos) {
+function simularAtenciones(turnos, alTerminarAtencion = () => {}) {
   const recepcion = new Recepcion();
   const llegadasOrdenadas = [...turnos].sort((a, b) => a.horaLlegada - b.horaLlegada);
   const atendidos = [];
@@ -57,12 +59,14 @@ function simularAtenciones(turnos) {
       continue;
     }
 
-    atendidos.push({
+    const turnoAtendido = {
       ...turno,
       horaAtencion: tiempoActual,
       minutosEspera: tiempoActual - turno.horaLlegada,
-    });
+    };
+    atendidos.push(turnoAtendido);
     tiempoActual += DURACION_ATENCION;
+    alTerminarAtencion({ ...turnoAtendido, horaFinalizacion: tiempoActual });
   }
 
   return atendidos;
@@ -75,7 +79,48 @@ function formatearHora(minutos) {
 }
 
 function ejecutarSimulacion() {
-  const atendidos = simularAtenciones(llegadas);
+  const salaVacia = new Recepcion();
+  assert.equal(salaVacia.llamarSiguiente(), null);
+
+  const registroClinico = new RegistroClinico();
+  const editor = new Editor(registroClinico);
+  let errorCorregido = false;
+
+  const atendidos = simularAtenciones(llegadas, (turno) => {
+    const atencion = {
+      mascota: turno.mascota,
+      fecha: 'Sábado',
+      horaLlegada: formatearHora(turno.horaLlegada),
+      horaAtencion: formatearHora(turno.horaAtencion),
+      horaFinalizacion: formatearHora(turno.horaFinalizacion),
+      tipo: turno.tipo,
+      motivo: turno.motivo,
+      veterinario: 'Veterinario de turno',
+      costo: 0,
+    };
+
+    if (turno.mascota === 'Kira' && !errorCorregido) {
+      const mascotaIncorrecta = 'Toby';
+      editor.agregar(mascotaIncorrecta, atencion);
+      const historialIncorrecto = registroClinico.historiales.get(mascotaIncorrecta);
+      assert.notEqual(historialIncorrecto.buscar((dato) => dato === atencion), null);
+      assert.notEqual(atencion.mascota, mascotaIncorrecta);
+      console.log(`\nError detectado: atención de ${turno.mascota} registrada a nombre de ${mascotaIncorrecta}.`);
+
+      assert.equal(editor.deshacer(), true);
+      assert.equal(historialIncorrecto.buscar((dato) => dato === atencion), null);
+      editor.agregar(turno.mascota, atencion);
+      assert.equal(editor.pilaRehacer.estaVacia(), true);
+      console.log('Corrección aplicada con deshacer; atención registrada en el historial correcto.');
+      errorCorregido = true;
+    } else {
+      editor.agregar(turno.mascota, atencion);
+    }
+
+    const historialCorrecto = registroClinico.historiales.get(turno.mascota);
+    assert.notEqual(historialCorrecto.buscar((dato) => dato === atencion), null);
+  });
+
   const resultadoComparacion = atendidos.map(({ mascota, horaAtencion, minutosEspera }) => ({
     mascota,
     horaAtencion,
@@ -83,6 +128,7 @@ function ejecutarSimulacion() {
   }));
 
   assert.deepEqual(resultadoComparacion, trazaManual, 'La simulación debe coincidir con la traza manual.');
+  assert.equal(errorCorregido, true, 'El error de registro debe corregirse durante la simulación.');
 
   console.log('Orden de atención (coincide con la traza manual):');
   for (const turno of atendidos) {
@@ -108,6 +154,20 @@ function ejecutarSimulacion() {
     const resumen = esperasPorTipo[tipo];
     const promedio = resumen.total / resumen.cantidad;
     console.log(`${tipo}: ${promedio.toFixed(2)} min`);
+  }
+
+  const totalAtenciones = [...registroClinico.historiales.values()]
+    .reduce((total, historial) => total + historial.obtenerTamanio(), 0);
+  assert.equal(totalAtenciones, llegadas.length);
+
+  console.log('\nHistoriales clínicos actualizados:');
+  for (const [mascota, historial] of registroClinico.historiales) {
+    console.log(`${mascota}:`);
+    historial.recorrer((atencion) => {
+      console.log(
+        `  ${atencion.horaAtencion}-${atencion.horaFinalizacion} | ${atencion.tipo} | ${atencion.motivo}`,
+      );
+    });
   }
 }
 

@@ -297,3 +297,22 @@ se considera una operación sin efecto.
 | `Editor.agregar()` | O(1) promedio | Registra al final y apila la acción; reemplaza la pila de rehacer en O(1). |
 | `Editor.eliminar()` | O(n) | Busca la atención por condición en el historial y conserva su posición. |
 | `Editor.deshacer()` / `Editor.rehacer()` | O(n) | Mover una acción entre pilas es O(1); restaurar o retirar un dato requiere buscar/enlazar dentro de la lista enlazada. |
+
+## Integración Patitas Motor v0.2
+
+| Estructura | Principio | Uso en Patitas | Complejidad principal |
+| --- | --- | --- | --- |
+| `Nodo` | Secuencial | Enlaza un dato con el siguiente nodo; base de las estructuras enlazadas. | Crear y enlazar: O(1). |
+| `ListaEnlazada` | Secuencial | Guarda las atenciones de cada mascota en orden. | Agregar al inicio/final: O(1); buscar/eliminar por condición: O(n); recorrer: O(n). |
+| `RegistroClinico` (`Map`) | Índice por clave; historial secuencial | Encuentra la lista de una mascota y agrega atenciones. | Buscar/crear clave: O(1) promedio; agregar a lista: O(1). |
+| `Cola` | FIFO | Mantiene los turnos de llegada para cada categoría. | Encolar/desencolar/ver frente: O(1). |
+| `Recepcion` | Prioridad entre colas FIFO | Desencola urgencias primero; si no hay, atiende generales. | Registrar llegada/llamar siguiente: O(1). |
+| `Pila` | LIFO | Almacena las acciones para deshacer y rehacer. | Apilar/desapilar/ver tope: O(1). |
+| `Editor` | Acciones reversibles con dos pilas LIFO | Registra, elimina, revierte y reaplica atenciones en el registro clínico. | Agregar: O(1) promedio; eliminar/deshacer/rehacer: O(n) por búsqueda o reinserción en la lista. |
+
+### Error de registro corregido en la simulación
+
+- **Síntoma:** la atención de Kira se agrega por error al historial de Toby.
+- **Detección:** el nombre guardado dentro de la atención no coincide con la clave del historial y se confirma que el objeto está en Toby.
+- **Corrección:** `Editor.deshacer()` retira la alta equivocada; luego se registra la misma atención en Kira. La pila de rehacer se vacía al realizar esta acción nueva.
+- **Verificación:** el objeto no permanece en Toby, aparece una sola vez en Kira y las siete atenciones terminan en sus historiales correctos.

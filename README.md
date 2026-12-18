@@ -1,4 +1,4 @@
-# Patitas Motor v0.1
+# Patitas Motor v0.2
 
 Motor clínico en JavaScript para registrar y consultar historiales veterinarios
 de varias mascotas, usando listas enlazadas para guardar las atenciones en
@@ -27,6 +27,8 @@ vacunación registrada. Las pruebas ejercitan los nodos y la lista enlazada.
 `pruebas/cola.js` valida la atención FIFO y compara el rendimiento con
 `push`/`shift` para 100.000 turnos.
 `src/simulacion.js` simula la prioridad de recepción y reporta las esperas.
+También registra cada atención terminada en su historial clínico, demuestra una
+corrección con deshacer y valida el caso de sala vacía sin fallar.
 
 ## Estructuras
 

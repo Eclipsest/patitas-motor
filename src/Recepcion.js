@@ -20,7 +20,12 @@ class Recepcion {
       return this.urgencias.desencolar();
     }
 
-    return this.generales.desencolar();
+    if (!this.generales.estaVacia()) {
+      return this.generales.desencolar();
+    }
+
+    console.log('Sala de espera vacía: no hay turnos para llamar.');
+    return null;
   }
 }
 
