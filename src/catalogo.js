@@ -98,6 +98,81 @@ function profundidad(categoria) {
   return profundidadMaxima + 1;
 }
 
+function buscarServicio(categoria, nombre) {
+  for (const servicio of categoria.servicios) {
+    if (servicio.nombre === nombre) {
+      return servicio;
+    }
+  }
+
+  for (const subcategoria of categoria.subcategorias) {
+    const encontrado = buscarServicio(subcategoria, nombre);
+    if (encontrado !== null) {
+      return encontrado;
+    }
+  }
+
+  return null;
+}
+
+function buscarRutaServicio(categoria, nombre, rutaCategoria) {
+  const rutaActual = [...rutaCategoria, categoria.nombre];
+
+  for (const servicio of categoria.servicios) {
+    if (servicio.nombre === nombre) {
+      return [...rutaActual, servicio.nombre];
+    }
+  }
+
+  for (const subcategoria of categoria.subcategorias) {
+    const ruta = buscarRutaServicio(subcategoria, nombre, rutaActual);
+    if (ruta !== null) {
+      return ruta;
+    }
+  }
+
+  return null;
+}
+
+function rutaDeServicio(categoria, nombre) {
+  return buscarRutaServicio(categoria, nombre, []);
+}
+
+function sumarPreciosServicios(categoria) {
+  let total = 0;
+  for (const servicio of categoria.servicios) {
+    total += servicio.precio;
+  }
+
+  for (const subcategoria of categoria.subcategorias) {
+    total += sumarPreciosServicios(subcategoria);
+  }
+
+  return total;
+}
+
+function precioPaquete(categoria) {
+  return Math.round(sumarPreciosServicios(categoria) * 0.9);
+}
+
+function agregarServiciosEnRango(categoria, min, max, resultado) {
+  for (const servicio of categoria.servicios) {
+    if (servicio.precio >= min && servicio.precio <= max) {
+      resultado.push(servicio);
+    }
+  }
+
+  for (const subcategoria of categoria.subcategorias) {
+    agregarServiciosEnRango(subcategoria, min, max, resultado);
+  }
+}
+
+function serviciosEnRango(categoria, min, max) {
+  const resultado = [];
+  agregarServiciosEnRango(categoria, min, max, resultado);
+  return resultado;
+}
+
 if (require.main === module) {
   console.log(`Servicios del catálogo original: ${contarServicios(catalogoOriginal)}`);
   console.log(`Profundidad original: ${profundidad(catalogoOriginal)}`);
@@ -112,4 +187,8 @@ module.exports = {
   contarServicios,
   listarCatalogo,
   profundidad,
+  buscarServicio,
+  rutaDeServicio,
+  precioPaquete,
+  serviciosEnRango,
 };

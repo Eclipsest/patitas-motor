@@ -31,8 +31,9 @@ vacunación registrada. Las pruebas ejercitan los nodos y la lista enlazada.
 `src/simulacion.js` simula la prioridad de recepción y reporta las esperas.
 También registra cada atención terminada en su historial clínico, demuestra una
 corrección con deshacer y valida el caso de sala vacía sin fallar.
-`src/catalogo.js` recorre recursivamente el catálogo de servicios y
-`pruebas/catalogo.js` comprueba el conteo, la profundidad y la jerarquía.
+`src/catalogo.js` busca servicios y rutas, calcula paquetes y filtra por rango
+de precio recursivamente. `pruebas/catalogo.js` comprueba el conteo, la
+profundidad, las rutas y los cálculos.
 
 ## Estructuras
 

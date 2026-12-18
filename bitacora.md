@@ -366,3 +366,29 @@ profundidad máxima del catálogo.
 | `contarServicios(categoria)` | O(C + S) | O(h) | Visita cada categoría y cuenta cada servicio una vez. |
 | `listarCatalogo(categoria, nivel)` | O(C + S) | O(h) | Imprime cada categoría/servicio y mantiene una llamada por nivel. |
 | `profundidad(categoria)` | O(C) | O(h) | Recorre las categorías para hallar la rama más profunda. |
+
+## Búsquedas, paquetes y rangos
+
+- `buscarServicio`: revisa los servicios locales y retorna inmediatamente al hallar una coincidencia; si no está, busca recursivamente en cada subcategoría y retorna `null` al agotarlas.
+- `rutaDeServicio`: usa el mismo recorrido temprano; cada llamada añade el nombre de su categoría a la ruta, y al encontrar el servicio añade su nombre. Si no existe, retorna `null`.
+- `precioPaquete`: una función auxiliar suma los precios propios y los de todas las ramas. La función pública aplica el 10 % una sola vez al total.
+- `serviciosEnRango`: añade los servicios cuyo precio está entre los límites inclusivos y continúa recursivamente por las subcategorías; una categoría vacía devuelve `[]`.
+
+### Por qué el descuento se aplica una sola vez
+
+En “Cirugías”, Esterilización suma $280.000 + $350.000 = $630.000 y Limpieza
+dental suma $150.000. El subtotal es $780.000; un único descuento da
+$780.000 × 0,90 = **$702.000**.
+
+El error común es descontar en cada llamada recursiva. Con esa lógica,
+Esterilización devolvería $630.000 × 0,90 = $567.000 y Limpieza dental
+$150.000 × 0,90 = $135.000; Cirugías volvería a descontar la suma:
+($567.000 + $135.000) × 0,90 = **$631.800**. Se aplicó el descuento tres
+veces y el resultado queda $70.200 por debajo del precio correcto.
+
+El rango inclusivo de $80.000 a $150.000 contiene cinco servicios en el
+catálogo original. En el catálogo extendido del reto anterior son seis, porque
+“Evaluación ocular” cuesta $120.000 y también cumple el rango; se incluyen
+ambos resultados en las pruebas para conservar todos los servicios.
+Validación ejecutada: `node pruebas/catalogo.js`.
+
