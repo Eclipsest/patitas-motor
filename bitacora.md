@@ -316,3 +316,53 @@ se considera una operación sin efecto.
 - **Detección:** el nombre guardado dentro de la atención no coincide con la clave del historial y se confirma que el objeto está en Toby.
 - **Corrección:** `Editor.deshacer()` retira la alta equivocada; luego se registra la misma atención en Kira. La pila de rehacer se vacía al realizar esta acción nueva.
 - **Verificación:** el objeto no permanece en Toby, aparece una sola vez en Kira y las siete atenciones terminan en sus historiales correctos.
+
+## Recursión sobre el catálogo
+
+Antes de implementar las funciones, se define su caso base, reducción y
+combinación:
+
+### `contarServicios(categoria)`
+
+- **Caso base:** si no hay subcategorías, el total es la cantidad de servicios de esta categoría.
+- **Reducción:** llamar recursivamente a la función para cada subcategoría.
+- **Combinación:** sumar los servicios propios y los totales devueltos por cada subcategoría.
+
+### `listarCatalogo(categoria, nivel)`
+
+- **Caso base:** una categoría sin subcategorías todavía imprime su nombre y sus servicios; no realiza más llamadas recursivas.
+- **Reducción:** listar cada subcategoría con `nivel + 1`.
+- **Combinación:** imprimir la categoría y sus servicios con sangría según `nivel`, y después imprimir sus descendientes con mayor sangría.
+
+### `profundidad(categoria)`
+
+- **Caso base:** una categoría sin subcategorías tiene profundidad 1.
+- **Reducción:** calcular recursivamente la profundidad de cada subcategoría.
+- **Combinación:** sumar 1 al máximo de las profundidades hijas, porque se cuenta también la categoría actual.
+
+El catálogo original debe contar 9 servicios y alcanzar profundidad 3. Al añadir
+Oftalmología bajo Especializada, con un servicio, el total aumenta a 10 y la
+profundidad máxima a 4 sin modificar las funciones.
+
+### Traza de llamadas: `contarServicios(Cirugías)`
+
+```text
+contarServicios(Cirugías): servicios propios = 0
+├── contarServicios(Esterilización): servicios propios = 2
+│   └── sin subcategorías, retorna 2
+└── contarServicios(Limpieza dental): servicios propios = 1
+	└── sin subcategorías, retorna 1
+
+Cirugías combina: 0 + 2 + 1 = 3 servicios
+```
+
+### Complejidad de las funciones recursivas
+
+Sea `C` la cantidad de categorías, `S` la cantidad de servicios y `h` la
+profundidad máxima del catálogo.
+
+| Función | Tiempo | Espacio de pila | Motivo |
+| --- | --- | --- | --- |
+| `contarServicios(categoria)` | O(C + S) | O(h) | Visita cada categoría y cuenta cada servicio una vez. |
+| `listarCatalogo(categoria, nivel)` | O(C + S) | O(h) | Imprime cada categoría/servicio y mantiene una llamada por nivel. |
+| `profundidad(categoria)` | O(C) | O(h) | Recorre las categorías para hallar la rama más profunda. |

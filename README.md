@@ -16,6 +16,8 @@ Desde la raíz del repositorio:
 ```bash
 node src/reporte.js
 node src/simulacion.js
+node src/catalogo.js
+node pruebas/catalogo.js
 node pruebas/editor.js
 node pruebas/nodos.js
 node pruebas/lista.js
@@ -29,6 +31,8 @@ vacunación registrada. Las pruebas ejercitan los nodos y la lista enlazada.
 `src/simulacion.js` simula la prioridad de recepción y reporta las esperas.
 También registra cada atención terminada en su historial clínico, demuestra una
 corrección con deshacer y valida el caso de sala vacía sin fallar.
+`src/catalogo.js` recorre recursivamente el catálogo de servicios y
+`pruebas/catalogo.js` comprueba el conteo, la profundidad y la jerarquía.
 
 ## Estructuras
 
