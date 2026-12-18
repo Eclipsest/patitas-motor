@@ -120,6 +120,59 @@ class ListaEnlazada {
   obtenerTamanio() {
     return this.tamanio;
   }
+
+  tamanioRecursivo() {
+    return this._contarDesde(this.cabeza);
+  }
+
+  _contarDesde(nodo) {
+    if (nodo === null) {
+      return 0;
+    }
+
+    return 1 + this._contarDesde(nodo.siguiente);
+  }
+
+  costoTotalRecursivo() {
+    return this._sumarCostosDesde(this.cabeza);
+  }
+
+  _sumarCostosDesde(nodo) {
+    if (nodo === null) {
+      return 0;
+    }
+
+    return nodo.dato.costo + this._sumarCostosDesde(nodo.siguiente);
+  }
+
+  buscarRecursivo(condicion) {
+    return this._buscarDesde(this.cabeza, condicion);
+  }
+
+  _buscarDesde(nodo, condicion) {
+    if (nodo === null) {
+      return null;
+    }
+
+    if (condicion(nodo.dato)) {
+      return nodo.dato;
+    }
+
+    return this._buscarDesde(nodo.siguiente, condicion);
+  }
+
+  imprimirAlReves() {
+    this._imprimirDesdeElFinal(this.cabeza);
+  }
+
+  _imprimirDesdeElFinal(nodo) {
+    if (nodo === null) {
+      return;
+    }
+
+    this._imprimirDesdeElFinal(nodo.siguiente);
+    console.log(nodo.dato);
+  }
 }
 
 module.exports = ListaEnlazada;

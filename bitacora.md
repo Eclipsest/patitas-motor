@@ -392,3 +392,48 @@ catálogo original. En el catálogo extendido del reto anterior son seis, porque
 ambos resultados en las pruebas para conservar todos los servicios.
 Validación ejecutada: `node pruebas/catalogo.js`.
 
+## Recursión sobre listas enlazadas
+
+Las versiones recursivas reciben un nodo. `null` es el caso base: tamaño y
+costo retornan 0, búsqueda retorna `null` y la impresión inversa no imprime
+nada. Cada llamada reduce el problema avanzando a `nodo.siguiente`.
+
+`imprimirAlReves()` primero llama recursivamente hasta el final y solo después
+imprime el dato del nodo actual. Al volver las llamadas, la pila de llamadas
+recuerda los nodos pendientes y los imprime del más reciente al más antiguo;
+el método no crea arreglos ni una pila explícita.
+
+### Prueba con 100.000 nodos
+
+`node pruebas/lista-recursiva.js` construye 100.000 nodos de forma iterativa y
+ejecuta `tamanioRecursivo()`. En esta versión de Node.js se produjo y capturó:
+
+```text
+RangeError: Maximum call stack size exceeded
+```
+
+Cada nodo añade un marco de llamada pendiente, así que el uso de memoria de la
+recursión es O(n). El límite exacto depende del motor y del entorno; capturar el
+error permite que el resto de las verificaciones continúe. El conteo iterativo
+y el contador almacenado de la lista siguen funcionando con los 100.000 nodos.
+
+### Comparación de tiempo y memoria
+
+Sea `n` el número de nodos. Las complejidades recursivas se expresan para el
+peor caso; la memoria recursiva corresponde a la profundidad de la pila.
+
+| Operación | Iterativa: tiempo / memoria | Recursiva: tiempo / memoria |
+| --- | --- | --- |
+| Contar nodos recorriendo | O(n) / O(1) | O(n) / O(n) |
+| Obtener tamaño cacheado (`obtenerTamanio`) | O(1) / O(1) | No aplica; `tamanioRecursivo` recuenta nodos |
+| Sumar costos | O(n) / O(1) | O(n) / O(n) |
+| Buscar por condición | Mejor O(1), peor O(n) / O(1) | Mejor O(1), peor O(n) / O(n) |
+| Imprimir al revés sin mutar enlaces | O(n) / O(n) con arreglo o pila auxiliar | O(n) / O(n) en la pila de llamadas |
+
+### Decisión para el motor
+
+- **Tamaño:** mantener `obtenerTamanio()` como versión oficial: usa el contador y cuesta O(1). `tamanioRecursivo()` queda como demostración; falla con listas grandes.
+- **Costo total:** usar un acumulador con `recorrer`, que cuesta O(n) tiempo y O(1) memoria adicional.
+- **Búsqueda:** mantener `buscar()` iterativa; tiene el mismo tiempo que la recursiva, pero usa O(1) memoria y evita desbordar la pila.
+- **Orden inverso:** conservar `imprimirAlReves()` como ejercicio recursivo. Para historiales grandes, la opción oficial debe usar una estructura auxiliar explícita y evitar la pila de llamadas, a cambio de O(n) memoria adicional.
+

@@ -21,6 +21,7 @@ node pruebas/catalogo.js
 node pruebas/editor.js
 node pruebas/nodos.js
 node pruebas/lista.js
+node pruebas/lista-recursiva.js
 node pruebas/cola.js
 ```
 
